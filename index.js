@@ -16,9 +16,9 @@ const { notFoundHandler } = require("./handler/routeHandlers/notFoundHandler");
 const app = {};
 
 //configuration
-app.config = {
-  port: 5000,
-};
+/*app.config = {
+   port: 5000,
+ }; */
 
 //create server
 app.createServer = () => {
