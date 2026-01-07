@@ -11,6 +11,17 @@ const url = require("url");
 const { StringDecoder } = require("string_decoder");
 const routes = require("./routes");
 const { notFoundHandler } = require("./handler/routeHandlers/notFoundHandler");
+const environment = require("./Env/environments");
+const data = require("./lib/data");
+
+data.create(
+  "test",
+  "newFile",
+  { name: "Bangladesh", language: "Bangla" },
+  (err) => {
+    console.log(`Error detected: ${err}`);
+  }
+);
 
 //app object - module scaffolding
 const app = {};
@@ -23,8 +34,8 @@ const app = {};
 //create server
 app.createServer = () => {
   const server = http.createServer(app.handleReqRes);
-  server.listen(app.config.port, () => {
-    console.log(`Listening to Server ${app.config.port}...`);
+  server.listen(environment.port, () => {
+    console.log(`Listening to Server ${environment.port}...`);
   });
 };
 
