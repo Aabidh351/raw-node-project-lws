@@ -14,12 +14,10 @@ const { notFoundHandler } = require("./handler/routeHandlers/notFoundHandler");
 const environment = require("./Env/environments");
 const data = require("./lib/data");
 
-data.create(
-  "test",
-  "newFile",
-  { name: "Bangladesh", language: "Bangla" },
+data.delete(
+  "test","newFile",
   (err) => {
-    console.log(`Error detected: ${err}`);
+    console.log(err);
   }
 );
 
